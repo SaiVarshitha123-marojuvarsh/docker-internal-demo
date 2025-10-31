@@ -10,13 +10,13 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/SaiVarshitha123-marojuvarsh/dockerdemo.git'
+                git branch: 'main', url: 'https://github.com/SaiVarshitha123-marojuvarsh/docker-internal-demo.git'
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t %DOCKERHUB_USER%/%IMAGE_NAME%:%IMAGE_TAG% .'
+                bat 'docker build -t %DOCKERHUB_USER%/%IMAGE_NAME% .'
             }
         }
 
@@ -28,7 +28,7 @@ pipeline {
 
         stage('Push to Docker Hub') {
             steps {
-                bat 'docker push %DOCKERHUB_USER%/%IMAGE_NAME%:%IMAGE_TAG%'
+                bat 'docker push %DOCKERHUB_USER%/%IMAGE_NAME%'
             }
         }
     }
